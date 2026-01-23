@@ -12,7 +12,7 @@ let resultsPage: ResultsPage;
 
 Before(async () => {
 
-    browser = await chromium.launch({ headless: false, slowMo: 800 });
+    browser = await chromium.launch({ headless: true, slowMo: 800 });
     const context = await browser.newContext();
 
 
