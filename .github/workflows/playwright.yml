@@ -1,36 +1,34 @@
 name: Playwright Tests
 
-# Déclencheur : À chaque push ou pull request [cite: 258-260]
 on:
   push:
-    branches: [ main, master, projet ] # Ajoute 'projet' car c'est ta branche actuelle
+    branches:
+      - main
+      - master
+      - projet
   pull_request:
-    branches: [ main, master, projet ]
+    branches:
+      - main
+      - master
+      - projet
 
 jobs:
   tests:
-    [cite_start]runs-on: ubuntu-latest # Utilise une machine virtuelle Linux [cite: 263]
-
+    runs-on: ubuntu-latest
     steps:
-    # 1. Récupérer ton code [cite: 265]
-    - name: Checkout du code
-      uses: actions/checkout@v4
+      - name: Checkout du code
+        uses: actions/checkout@v4
 
-    # 2. Installer Node.js [cite: 267]
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: 20
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
-    # 3. Installer les dépendances (npm install) [cite: 270]
-    - name: Installer les dépendances
-      run: npm install
+      - name: Installer les dépendances
+        run: npm install
 
-    # 4. Installer les navigateurs Playwright [cite: 272]
-    - name: Installer Playwright Browsers
-      run: npx playwright install --with-deps
+      - name: Installer Playwright Browsers
+        run: npx playwright install --with-deps
 
-    # 5. Lancer tes tests BDD [cite: 274]
-    # Attention : On utilise 'npm run bdd' car c'est là que sont tes tests Cucumber
-    - name: Lancer les tests Cucumber
-      run: npm run bdd
+      - name: Lancer les tests Cucumber
+        run: npm run bdd
